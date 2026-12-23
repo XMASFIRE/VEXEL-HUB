@@ -25,14 +25,14 @@ local Scripts = {
 		Name = "Legend of Speed",
 		Icon = "⚡",
 		Description = "Auto Orbs, Gems, Hoops, Rebirth",
-		URL = nil, -- Paste loadstring URL here later
+		URL = https://raw.githubusercontent.com/imhenne183/Scripts/refs/heads/main/vexel%20Hub%20legend%20of%20speed, -- Paste loadstring URL here later
 		PlaceId = 3101667897
 	},
 	{
 		Name = "Brookhaven",
 		Icon = "🏡",
 		Description = "Fly, Noclip, ESP, Teleports",
-		URL = nil,
+		URL = https://raw.githubusercontent.com/imhenne183/Scripts/refs/heads/main/Vexel%20Hub%20Brookhaven%20Rp,
 		PlaceId = 4924922222
 	},
 	{
@@ -67,7 +67,7 @@ local Scripts = {
 		Name = "Murder Mystery 2",
 		Icon = "🔪",
 		Description = "Auto Farm, ESP, Kill Aura",
-		URL = "https://raw.githubusercontent.com/imhenne183/Scripts/refs/heads/main/Dan%20Hub%20Mm2",
+		URL = "https://raw.githubusercontent.com/imhenne183/Scripts/refs/heads/main/Vexel%20Hub%20mm2",
 		PlaceId = 142823291
 	},
 }
