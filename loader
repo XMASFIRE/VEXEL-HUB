@@ -1,0 +1,394 @@
+--[[
+	VEXEL HUB LOADER
+	Key: Vexel-X-Ahmed
+	Discord: https://discord.gg/SpfumBz4Ut
+]]
+
+repeat task.wait() until game:IsLoaded()
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+local TeleportService = game:GetService("TeleportService")
+local HttpService = game:GetService("HttpService")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- ===================== CONFIG =====================
+local CORRECT_KEY = "Vexel-X-Ahmed"
+local GET_KEY_LINK = "https://discord.gg/SpfumBz4Ut"
+
+-- Script slots (add more anytime)
+local Scripts = {
+	{
+		Name = "Legend of Speed",
+		Icon = "⚡",
+		Description = "Auto Orbs, Gems, Hoops, Rebirth",
+		URL = nil, -- Paste loadstring URL here later
+		PlaceId = 3101667897
+	},
+	{
+		Name = "Brookhaven",
+		Icon = "🏡",
+		Description = "Fly, Noclip, ESP, Teleports",
+		URL = nil,
+		PlaceId = 4924922222
+	},
+	{
+		Name = "Flick",
+		Icon = "🎯",
+		Description = "Aimbot, Silent Aim, ESP, Triggerbot",
+		URL = nil,
+		PlaceId = 136801880565837
+	},
+	{
+		Name = "Sell Lemons",
+		Icon = "🍋",
+		Description = "Auto Collect, Buy, Upgrade, Rebirth",
+		URL = nil,
+		PlaceId = 79268393072444
+	},
+	{
+		Name = "Muscle Legends",
+		Icon = "💪",
+		Description = "Auto Rep, Rebirth, Pets, Rocks",
+		URL = nil,
+		PlaceId = 3623096087
+	},
+	{
+		Name = "",
+		Icon = "💪",
+		Description = "Fast Reps, Rebirth, Boss Farm",
+		URL = nil,
+		PlaceId = nil
+	},
+	{
+		Name = "Murder Mystery 2",
+		Icon = "🔪",
+		Description = "Auto Farm, ESP, Kill Aura",
+		URL = "https://raw.githubusercontent.com/imhenne183/Scripts/refs/heads/main/Dan%20Hub%20Mm2",
+		PlaceId = 142823291
+	},
+}
+
+-- ===================== KEY SYSTEM =====================
+local env = (typeof(getgenv) == "function" and getgenv()) or _G
+env.KEY_PASSED = false
+
+pcall(function()
+	local old = CoreGui:FindFirstChild("VEXEL LOADER")
+	if old then old:Destroy() end
+	local pg = LocalPlayer:FindFirstChild("PlayerGui")
+	if pg then
+		local old2 = pg:FindFirstChild("VEXEL LOADER")
+		if old2 then old2:Destroy() end
+	end
+end)
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "VEXEL LOADER"
+Gui.ResetOnSpawn = false
+Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+Gui.IgnoreGuiInset = true
+
+local parentOk = pcall(function() Gui.Parent = CoreGui end)
+if not parentOk or not Gui.Parent then
+	Gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+-- ========== KEY FRAME ==========
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Size = UDim2.new(0, 400, 0, 260)
+KeyFrame.Position = UDim2.new(0.5, -200, 0.5, -130)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 18)
+KeyFrame.BorderSizePixel = 0
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+KeyFrame.Parent = Gui
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 16)
+
+local KeyGlow = Instance.new("UIStroke")
+KeyGlow.Thickness = 2.5
+KeyGlow.Color = Color3.fromRGB(120, 0, 255)
+KeyGlow.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+KeyGlow.Parent = KeyFrame
+
+local hue = 0
+local glowConn = RunService.RenderStepped:Connect(function()
+	if KeyGlow and KeyGlow.Parent then
+		hue = (hue + 0.003) % 1
+		KeyGlow.Color = Color3.fromHSV(hue, 0.9, 1)
+	end
+end)
+
+local KeyTitle = Instance.new("TextLabel")
+KeyTitle.Size = UDim2.new(1, 0, 0, 55)
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.Text = "VEXEL HUB LOADER"
+KeyTitle.Font = Enum.Font.GothamBold
+KeyTitle.TextSize = 22
+KeyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyTitle.Parent = KeyFrame
+
+local KeySub = Instance.new("TextLabel")
+KeySub.Size = UDim2.new(1, 0, 0, 25)
+KeySub.Position = UDim2.new(0, 0, 0, 42)
+KeySub.BackgroundTransparency = 1
+KeySub.Text = "Enter key to unlock all scripts"
+KeySub.Font = Enum.Font.Gotham
+KeySub.TextSize = 13
+KeySub.TextColor3 = Color3.fromRGB(160, 160, 180)
+KeySub.Parent = KeyFrame
+
+local Box = Instance.new("TextBox")
+Box.Size = UDim2.new(0.85, 0, 0, 44)
+Box.Position = UDim2.new(0.075, 0, 0.38, 0)
+Box.PlaceholderText = "ENTER KEY HERE"
+Box.Text = ""
+Box.Font = Enum.Font.Gotham
+Box.TextSize = 15
+Box.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+Box.TextColor3 = Color3.fromRGB(255, 255, 255)
+Box.ClearTextOnFocus = false
+Box.Parent = KeyFrame
+Instance.new("UICorner", Box).CornerRadius = UDim.new(0, 10)
+
+local Verify = Instance.new("TextButton")
+Verify.Size = UDim2.new(0.4, 0, 0, 40)
+Verify.Position = UDim2.new(0.075, 0, 0.68, 0)
+Verify.Text = "VERIFY"
+Verify.Font = Enum.Font.GothamBold
+Verify.TextSize = 15
+Verify.TextColor3 = Color3.fromRGB(255, 255, 255)
+Verify.BackgroundColor3 = Color3.fromRGB(90, 20, 200)
+Verify.AutoButtonColor = false
+Verify.Parent = KeyFrame
+Instance.new("UICorner", Verify).CornerRadius = UDim.new(0, 10)
+
+local GetKey = Instance.new("TextButton")
+GetKey.Size = UDim2.new(0.4, 0, 0, 40)
+GetKey.Position = UDim2.new(0.525, 0, 0.68, 0)
+GetKey.Text = "GET KEY"
+GetKey.Font = Enum.Font.GothamBold
+GetKey.TextSize = 15
+GetKey.TextColor3 = Color3.fromRGB(255, 255, 255)
+GetKey.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+GetKey.AutoButtonColor = false
+GetKey.Parent = KeyFrame
+Instance.new("UICorner", GetKey).CornerRadius = UDim.new(0, 10)
+
+for _, btn in pairs({Verify, GetKey}) do
+	btn.MouseEnter:Connect(function()
+		TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(120, 40, 255)}):Play()
+	end)
+	btn.MouseLeave:Connect(function()
+		local color = btn == Verify and Color3.fromRGB(90, 20, 200) or Color3.fromRGB(35, 35, 50)
+		TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = color}):Play()
+	end)
+end
+
+local function Shake()
+	local base = KeyFrame.Position
+	for i = 1, 8 do
+		KeyFrame.Position = base + UDim2.new(0, (i % 2 == 0 and -7 or 7), 0, 0)
+		task.wait(0.02)
+	end
+	KeyFrame.Position = base
+end
+
+GetKey.MouseButton1Click:Connect(function()
+	pcall(function() if setclipboard then setclipboard(GET_KEY_LINK) end end)
+	GetKey.Text = "COPIED!"
+	task.delay(1.3, function()
+		if GetKey and GetKey.Parent then GetKey.Text = "GET KEY" end
+	end)
+end)
+
+-- ========== MAIN LOADER FRAME ==========
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 520, 0, 420)
+MainFrame.Position = UDim2.new(0.5, -260, 0.5, -210)
+MainFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 18)
+MainFrame.BorderSizePixel = 0
+MainFrame.Visible = false
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = Gui
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 16)
+
+local MainGlow = Instance.new("UIStroke")
+MainGlow.Thickness = 2.5
+MainGlow.Color = Color3.fromRGB(120, 0, 255)
+MainGlow.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+MainGlow.Parent = MainFrame
+
+task.spawn(function()
+	while MainGlow and MainGlow.Parent do
+		hue = (hue + 0.003) % 1
+		MainGlow.Color = Color3.fromHSV(hue, 0.9, 1)
+		task.wait()
+	end
+end)
+
+local MainTitle = Instance.new("TextLabel")
+MainTitle.Size = UDim2.new(1, -20, 0, 50)
+MainTitle.Position = UDim2.new(0, 10, 0, 5)
+MainTitle.BackgroundTransparency = 1
+MainTitle.Text = "VEXEL HUB  •  SCRIPT LOADER"
+MainTitle.Font = Enum.Font.GothamBold
+MainTitle.TextSize = 20
+MainTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+MainTitle.TextXAlignment = Enum.TextXAlignment.Left
+MainTitle.Parent = MainFrame
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 36, 0, 36)
+CloseBtn.Position = UDim2.new(1, -48, 0, 10)
+CloseBtn.Text = "✕"
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 18
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(40, 20, 60)
+CloseBtn.Parent = MainFrame
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 8)
+CloseBtn.MouseButton1Click:Connect(function()
+	Gui:Destroy()
+end)
+
+local Scrolling = Instance.new("ScrollingFrame")
+Scrolling.Size = UDim2.new(1, -30, 1, -80)
+Scrolling.Position = UDim2.new(0, 15, 0, 60)
+Scrolling.BackgroundTransparency = 1
+Scrolling.ScrollBarThickness = 4
+Scrolling.ScrollBarImageColor3 = Color3.fromRGB(140, 60, 255)
+Scrolling.CanvasSize = UDim2.new(0, 0, 0, 0)
+Scrolling.Parent = MainFrame
+
+local ListLayout = Instance.new("UIListLayout")
+ListLayout.Padding = UDim.new(0, 10)
+ListLayout.Parent = Scrolling
+
+local function createSlot(data, index)
+	local Slot = Instance.new("Frame")
+	Slot.Size = UDim2.new(1, -10, 0, 70)
+	Slot.BackgroundColor3 = Color3.fromRGB(22, 22, 32)
+	Slot.BorderSizePixel = 0
+	Slot.Parent = Scrolling
+	Instance.new("UICorner", Slot).CornerRadius = UDim.new(0, 12)
+
+	local Icon = Instance.new("TextLabel")
+	Icon.Size = UDim2.new(0, 50, 1, 0)
+	Icon.BackgroundTransparency = 1
+	Icon.Text = data.Icon or "📦"
+	Icon.TextSize = 26
+	Icon.Parent = Slot
+
+	local NameLabel = Instance.new("TextLabel")
+	NameLabel.Size = UDim2.new(1, -180, 0, 28)
+	NameLabel.Position = UDim2.new(0, 55, 0, 10)
+	NameLabel.BackgroundTransparency = 1
+	NameLabel.Text = data.Name
+	NameLabel.Font = Enum.Font.GothamBold
+	NameLabel.TextSize = 16
+	NameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	NameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	NameLabel.Parent = Slot
+
+	local Desc = Instance.new("TextLabel")
+	Desc.Size = UDim2.new(1, -180, 0, 22)
+	Desc.Position = UDim2.new(0, 55, 0, 36)
+	Desc.BackgroundTransparency = 1
+	Desc.Text = data.Description or ""
+	Desc.Font = Enum.Font.Gotham
+	Desc.TextSize = 12
+	Desc.TextColor3 = Color3.fromRGB(150, 150, 170)
+	Desc.TextXAlignment = Enum.TextXAlignment.Left
+	Desc.Parent = Slot
+
+	local LoadBtn = Instance.new("TextButton")
+	LoadBtn.Size = UDim2.new(0, 100, 0, 36)
+	LoadBtn.Position = UDim2.new(1, -115, 0.5, -18)
+	LoadBtn.Text = "LOAD"
+	LoadBtn.Font = Enum.Font.GothamBold
+	LoadBtn.TextSize = 14
+	LoadBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	LoadBtn.BackgroundColor3 = Color3.fromRGB(100, 30, 220)
+	LoadBtn.AutoButtonColor = false
+	LoadBtn.Parent = Slot
+	Instance.new("UICorner", LoadBtn).CornerRadius = UDim.new(0, 8)
+
+	LoadBtn.MouseEnter:Connect(function()
+		TweenService:Create(LoadBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(140, 50, 255)}):Play()
+	end)
+	LoadBtn.MouseLeave:Connect(function()
+		TweenService:Create(LoadBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(100, 30, 220)}):Play()
+	end)
+
+	LoadBtn.MouseButton1Click:Connect(function()
+		LoadBtn.Text = "LOADING..."
+		task.spawn(function()
+			local success, err = pcall(function()
+				if data.URL and data.URL ~= "" then
+					loadstring(game:HttpGet(data.URL))()
+				else
+					-- Fallback notify if no URL yet
+					warn("[VEXEL] No script URL set for " .. data.Name)
+				end
+			end)
+
+			if success then
+				LoadBtn.Text = "LOADED ✓"
+				LoadBtn.BackgroundColor3 = Color3.fromRGB(30, 160, 80)
+			else
+				LoadBtn.Text = "FAILED"
+				LoadBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+				warn("[VEXEL] Error loading " .. data.Name .. ": " .. tostring(err))
+			end
+
+			task.wait(2)
+			LoadBtn.Text = "LOAD"
+			LoadBtn.BackgroundColor3 = Color3.fromRGB(100, 30, 220)
+		end)
+	end)
+end
+
+for i, scriptData in ipairs(Scripts) do
+	createSlot(scriptData, i)
+end
+
+ListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	Scrolling.CanvasSize = UDim2.new(0, 0, 0, ListLayout.AbsoluteContentSize.Y + 20)
+end)
+
+-- Verify Key
+Verify.MouseButton1Click:Connect(function()
+	local typed = string.gsub(Box.Text, "^%s*(.-)%s*$", "%1")
+	if typed == CORRECT_KEY then
+		env.KEY_PASSED = true
+		TweenService:Create(KeyFrame, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play()
+		for _, v in pairs(KeyFrame:GetDescendants()) do
+			if v:IsA("TextLabel") or v:IsA("TextButton") or v:IsA("TextBox") then
+				pcall(function()
+					TweenService:Create(v, TweenInfo.new(0.4), {TextTransparency = 1, BackgroundTransparency = 1}):Play()
+				end)
+			elseif v:IsA("UIStroke") then
+				pcall(function()
+					TweenService:Create(v, TweenInfo.new(0.4), {Transparency = 1}):Play()
+				end)
+			end
+		end
+		task.wait(0.5)
+		KeyFrame.Visible = false
+		MainFrame.Visible = true
+	else
+		Box.Text = ""
+		Box.PlaceholderText = "WRONG KEY!"
+		Shake()
+		task.delay(1.3, function()
+			if Box and Box.Parent then Box.PlaceholderText = "ENTER KEY HERE" end
+		end)
+	end
+end)
+
+print("[VEXEL HUB] Loader ready — enter key to continue")
