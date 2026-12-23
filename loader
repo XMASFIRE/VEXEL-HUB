@@ -53,11 +53,11 @@ local Scripts = {
 		Name = "Muscle Legends",
 		Icon = "💪",
 		Description = "Auto Rep, Rebirth, Pets, Rocks",
-		URL = nil,
+		URL = https://raw.githubusercontent.com/imhenne183/Scripts/refs/heads/main/Nova%20Hub%20Ml%20V2,
 		PlaceId = 3623096087
 	},
 	{
-		Name = "",
+		Name = "Kick a lucky block",
 		Icon = "💪",
 		Description = "Fast Reps, Rebirth, Boss Farm",
 		URL = nil,
